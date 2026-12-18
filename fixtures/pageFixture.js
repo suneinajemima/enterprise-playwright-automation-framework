@@ -4,7 +4,7 @@ import { ProductsPage } from '../pages/ProductsPage.js';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage.js';
 import { AccountPage } from '../pages/AccountPage.js';
 import { SignupPage } from '../pages/SignupPage.js';
-import { TestDataGenerator } from '../utils/testDataGenerator.js';
+import { TestDataGenerator } from '../utils/TestDataGenerator.js';
 import { CSVHelper } from '../utils/CSVHelper.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { CSVReader } from '../utils/CSVReader.js';

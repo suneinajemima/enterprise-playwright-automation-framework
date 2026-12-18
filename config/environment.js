@@ -2,6 +2,7 @@
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import fs from 'fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,11 +17,10 @@ const envPath = path.resolve(
   `${environment}.env`
 );
 
-const result = dotenv.config({ path: envPath });
-
-// Validate environment file
-if (result.error) {
-  throw new Error(`Unable to load environment: ${environment}`);
+// Load the file only if it exists (local runs).
+// On CI there is no file: values come from GitHub secrets as environment variables.
+if (fs.existsSync(envPath)) {
+  dotenv.config({ path: envPath });
 }
 
 // Validate required variables
